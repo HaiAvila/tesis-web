@@ -81,6 +81,11 @@ th{background:var(--redfill);color:#fff;font-family:"Archivo Black",sans-serif;f
 td{border-bottom:1px solid var(--line);padding:8px 12px;vertical-align:top}
 tr.grp td{background:color-mix(in srgb,var(--mus) 18%,var(--panel));font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.04em}
 td.n{font-weight:700;color:var(--red);white-space:nowrap}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:18px}
+.vid{margin:0;background:var(--panel);border:1px solid var(--line)}
+.vid video{display:block;width:100%;aspect-ratio:16/9;background:#000;object-fit:contain}
+.vid figcaption{padding:10px 14px 14px;font-size:14px;color:var(--muted)}
+.vid figcaption b{display:block;color:var(--red);font-family:"Archivo Black",sans-serif;font-weight:400;text-transform:uppercase;font-size:15px;margin-bottom:2px}
 .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .gallery figure{margin:0;background:var(--panel);border:1px solid var(--line);padding:12px}
 .gallery img{display:block;width:100%;height:170px;object-fit:contain}
@@ -133,7 +138,7 @@ footer b{color:var(--red)}
 <body>
 
 <nav aria-label="Secciones"><div class="wrap">
-<b>TESIS</b><a href="#problema">Problema</a><a href="#funciona">Cómo funciona</a><a href="#escenas">Escenas</a><a href="#hardware">Hardware</a><a href="#radio">Radio y energía</a><a href="#firmware">Firmware</a><a href="#avatar">Avatar</a><a href="#pistas">Pistas</a><a href="#director">Director</a><a href="#datos">Datos</a><a href="#latencia">Latencia</a><a href="#pruebas">Pruebas</a><a href="#piloto">Piloto</a><a href="#conclusiones">Conclusiones</a>
+<b>TESIS</b><a href="#problema">Problema</a><a href="#funciona">Cómo funciona</a><a href="#escenas">Escenas</a><a href="#videos">Videos</a><a href="#hardware">Hardware</a><a href="#radio">Radio y energía</a><a href="#firmware">Firmware</a><a href="#avatar">Avatar</a><a href="#pistas">Pistas</a><a href="#director">Director</a><a href="#datos">Datos</a><a href="#latencia">Latencia</a><a href="#pruebas">Pruebas</a><a href="#piloto">Piloto</a><a href="#conclusiones">Conclusiones</a>
 </div></nav>
 
 <header class="band" style="border-top:0">
@@ -222,10 +227,18 @@ footer b{color:var(--red)}
 </div>
 </section>
 
+<section class="band" id="videos">
+<div class="wrap">
+<h2><small>04</small>El sistema en video</h2>
+<p>Grabaciones del sistema funcionando: el servidor, la vista del actor, la del director y el editor de pistas.</p>
+<div class="vids"><figure class="vid"><video controls muted playsinline preload="none" poster="videos/calibracion.jpg"><source src="videos/calibracion.mp4" type="video/mp4"></video><figcaption><b>Calibración</b>Las tres poses, con la ventana del servidor indicando cuál sigue.</figcaption></figure><figure class="vid"><video controls muted playsinline preload="none" poster="videos/avatar.jpg"><source src="videos/avatar.mp4" type="video/mp4"></video><figcaption><b>Avatar</b>El avatar sigue los brazos del actor en cuanto termina la calibración.</figcaption></figure><figure class="vid"><video controls muted playsinline preload="none" poster="videos/vista_actor.jpg"><source src="videos/vista_actor.mp4" type="video/mp4"></video><figcaption><b>Vista del actor</b>Menú principal, menú de pausa y tutorial, desde el visor del actor.</figcaption></figure><figure class="vid"><video controls muted playsinline preload="none" poster="videos/vista_director.jpg"><source src="videos/vista_director.mp4" type="video/mp4"></video><figcaption><b>Vista del director</b>Elige escena y shot, da Acción y Corte, y ve al actor como avatar en el mismo set.</figcaption></figure><figure class="vid"><video controls muted playsinline preload="none" poster="videos/actor_cuarto.jpg"><source src="videos/actor_cuarto.mp4" type="video/mp4"></video><figcaption><b>El actor en el cuarto</b>Ensayando con el visor y los pods, mientras el director está en otro lugar.</figcaption></figure><figure class="vid"><video controls muted playsinline preload="none" poster="videos/inspeccion.jpg"><source src="videos/inspeccion.mp4" type="video/mp4"></video><figcaption><b>Inspección con tutorial</b>Shot 12: panel de repetición y editor de pistas.</figcaption></figure><figure class="vid"><video controls muted playsinline preload="none" poster="videos/automaticas_vs_editadas.jpg"><source src="videos/automaticas_vs_editadas.mp4" type="video/mp4"></video><figcaption><b>Automáticas vs editadas</b>Shots 14 y 15: pistas generadas por el sistema y después ajustadas por el director.</figcaption></figure></div>
+</div>
+</section>
+
 <section class="band" id="hardware">
 <div class="wrap two">
 <div>
-<h2><small>04</small>El pod</h2>
+<h2><small>05</small>El pod</h2>
 <p>Cada pod lee la orientación de su extremidad y vibra cuando recibe una pista. Los nueve se conectan por Bluetooth a un décimo XIAO que funciona como receptor, conectado por USB a la PC del servidor.</p>
 <div class="scroll"><table>
 <tbody>
@@ -293,7 +306,7 @@ footer b{color:var(--red)}
 <section class="band" id="radio">
 <div class="wrap two">
 <div>
-<h2><small>05</small>Radio e interferencia</h2>
+<h2><small>06</small>Radio e interferencia</h2>
 <p>La antena del chip está en el extremo opuesto al USB-C. Se dejaron 4 mm libres de cobre y componentes a su alrededor; esa distancia dio el mejor RSSI de las pruebas, y por eso la placa se ensanchó de 36 a 40 mm. La batería pesa más que las pistas: una LiPo tocando la antena costaba 10 dB.</p>
 <div class="scroll"><table>
 <thead><tr><th>Condición</th><th>RSSI</th></tr></thead>
@@ -308,7 +321,7 @@ footer b{color:var(--red)}
 <p>Se midió el campo magnético del BNO085 a 100 Hz con el LRA encendido y apagado, a la distancia real dentro del pod: 109.3 a 109.9 µT, con unos 3 µT pico a pico en todas las configuraciones, lo mismo que la deriva propia del sensor. No hace falta blindaje de mu-metal.</p>
 </div>
 <div>
-<h2><small>06</small>Energía</h2>
+<h2><small>07</small>Energía</h2>
 <div class="scroll"><table>
 <thead><tr><th>Estado</th><th>Corriente</th><th>Estimado (~120 mAh útiles)</th></tr></thead>
 <tbody>
@@ -330,7 +343,7 @@ footer b{color:var(--red)}
 <section class="band" id="firmware">
 <div class="wrap two">
 <div>
-<h2><small>07</small>Firmware y Bluetooth</h2>
+<h2><small>08</small>Firmware y Bluetooth</h2>
 <p>Pods y receptor usan núcleos de Arduino distintos, a propósito:</p>
 <ul class="plain">
 <li><b>Pods:</b> núcleo mbed con ArduinoBLE, como periféricos. En el núcleo clásico, el <code>Wire</code> no funciona con el BNO085: toda muestra salía como <code>0,0,0,1</code>.</li>
@@ -377,7 +390,7 @@ C,&lt;id&gt;,&lt;pista&gt;,&lt;parámetro&gt;       id 0 = todos</pre>
 <section class="band" id="avatar">
 <div class="wrap two">
 <div>
-<h2><small>08</small>El avatar</h2>
+<h2><small>09</small>El avatar</h2>
 <p>Cada pod manda el vector de rotación de juego del BNO085 (sin magnetómetro), así que su rumbo es relativo a hacia dónde miraba al encender. La conversión de ejes del BNO085 (mano derecha, Z arriba) a Unity (mano izquierda, Y arriba) se fijó en hardware el 3 de noviembre.</p>
 <p>Cada lectura se modela como <code>Q = R·B·M</code>: R es el rumbo propio del pod, B el hueso y M cómo quedó pegado. Por eso la calibración necesita varias poses: con ellas se despejan R y M, y en cada cuadro el hueso sale de <code>B = R⁻¹·Q·M⁻¹</code>.</p>
 <ul class="plain">
@@ -402,7 +415,7 @@ C,&lt;id&gt;,&lt;pista&gt;,&lt;parámetro&gt;       id 0 = todos</pre>
 
 <section class="band" id="pistas">
 <div class="wrap">
-<h2><small>09</small>Vocabulario háptico</h2>
+<h2><small>10</small>Vocabulario háptico</h2>
 <p>Cada pista es un patrón que reproduce el propio pod. La línea de tiempo se genera sola cuando el director marca una toma como preferida, a partir del recorrido de su cabeza y de los pods.</p>
 <div class="scroll"><table>
 <thead><tr><th>Pista</th><th>Pod</th><th>Patrón</th><th>Cuándo</th></tr></thead>
@@ -428,7 +441,7 @@ C,&lt;id&gt;,&lt;pista&gt;,&lt;parámetro&gt;       id 0 = todos</pre>
 <section class="band" id="director">
 <div class="wrap two">
 <div>
-<h2><small>10</small>Editor de pistas</h2>
+<h2><small>11</small>Editor de pistas</h2>
 <p>En la repetición de la toma preferida, el director abre las pistas debajo del panel, como en un editor de video. Funciona con el rayo del control o con el mouse.</p>
 <ul class="plain">
 <li><b>Filas:</b> Todos (Acción y Corte, fijas), Esternón, Muñecas y Espinillas, con izquierda y derecha.</li>
@@ -440,7 +453,7 @@ C,&lt;id&gt;,&lt;pista&gt;,&lt;parámetro&gt;       id 0 = todos</pre>
 <p>Apaga todo menos Acción y Corte. Cada toma guarda si se grabó con o sin pistas, para compararlas en el análisis.</p>
 </div>
 <div>
-<h2><small>11</small>Reporte de toma</h2>
+<h2><small>12</small>Reporte de toma</h2>
 <p>Al detener la grabación, junto a Guardar y Descartar, el director ve la toma comparada con la preferida:</p>
 <ul class="plain">
 <li>Por cada marca: si llegó, a cuántos metros, si llegó a tiempo, antes o tarde, y cuántos grados se desvió su mirada.</li>
@@ -463,7 +476,7 @@ C,&lt;id&gt;,&lt;pista&gt;,&lt;parámetro&gt;       id 0 = todos</pre>
 <section class="band" id="datos">
 <div class="wrap two">
 <div>
-<h2><small>12</small>Datos y sincronización</h2>
+<h2><small>13</small>Datos y sincronización</h2>
 <p>Cada dispositivo tiene su base de datos SQLite. El dispositivo del director graba cada toma; el servidor guarda las de todos y es la copia oficial. Todo viaja por Normcore, así que funciona aunque el director esté en otro lugar.</p>
 <div class="scroll"><table>
 <thead><tr><th>Tabla</th><th>Qué guarda</th></tr></thead>
@@ -500,7 +513,7 @@ C,&lt;id&gt;,&lt;pista&gt;,&lt;parámetro&gt;       id 0 = todos</pre>
 <section class="band" id="latencia">
 <div class="wrap two">
 <div>
-<h2><small>13</small>Latencia</h2>
+<h2><small>14</small>Latencia</h2>
 <p>Desde que Unity manda la pista hasta que el micrófono de la PC oye vibrar el motor (LARGO de 200 ms, 30 pistas por corrida, 10 de noviembre). Incluye el retraso del propio micrófono, así que exagera un poco. La meta es quedar debajo de 100 ms, donde el retraso empieza a afectar el desempeño.</p>
 <svg class="dots" id="dots" viewBox="0 0 600 290" role="img" aria-label="Cada pista como un punto: con 1 pod las 30 quedan bajo 100 ms; con 9 pods, 51 de 60"></svg>
 <p class="note">Un punto por pista; la línea es la mediana; la punteada, la meta de 100 ms. Fuente de la meta: Weddle et al., Immersion, 2013.</p>
@@ -521,7 +534,7 @@ C,&lt;id&gt;,&lt;pista&gt;,&lt;parámetro&gt;       id 0 = todos</pre>
 <section class="band" id="pruebas">
 <div class="wrap two">
 <div>
-<h2><small>14</small>Prueba de desarrollo</h2>
+<h2><small>15</small>Prueba de desarrollo</h2>
 <p><b>Escena 1, shot 1.</b> La toma con pistas salió a la primera:</p>
 <div class="three" style="grid-template-columns:repeat(3,minmax(0,1fr))">
 <div class="card"><div class="big s">21 cm</div><span class="src">de la marca</span></div>
@@ -542,7 +555,7 @@ C,&lt;id&gt;,&lt;pista&gt;,&lt;parámetro&gt;       id 0 = todos</pre>
 <section class="band" id="piloto">
 <div class="wrap two">
 <div>
-<h2><small>15</small>Piloto</h2>
+<h2><small>16</small>Piloto</h2>
 <p>18 de noviembre. Ensayo remoto real en dos salones, en la misma red (~300 Mbps): la voluntaria con los pods, el visor y el servidor en su computadora; la directora en otro salón con el director de escritorio. La voluntaria trabaja en marketing, ha dirigido sesiones de foto y video y no es del medio del entretenimiento.</p>
 <p>Primero sin pistas, solo con indicaciones verbales; luego conoció las pistas en Ensayar Solo; después, con pistas.</p>
 <div class="bars" id="pil"></div>
@@ -580,7 +593,7 @@ C,&lt;id&gt;,&lt;pista&gt;,&lt;parámetro&gt;       id 0 = todos</pre>
 <section class="band" id="conclusiones">
 <div class="wrap two">
 <div>
-<h2><small>16</small>Conclusiones</h2>
+<h2><small>17</small>Conclusiones</h2>
 <ul class="plain">
 <li>El sistema funciona de punta a punta: ensayo remoto, avatar de cuerpo completo, pistas generadas desde la toma preferida y reporte al dar Corte.</li>
 <li>En el piloto se cumplió la hipótesis: con pistas hubo menos tomas repetidas y menos tiempo, en un shot más difícil. Falta confirmarlo con más personas y en un set real.</li>
