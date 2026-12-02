@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="es">
+<head>
+<title>Ensayo Háptico en VR</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Sistema de ensayo remoto en VR con retroalimentación háptica y reporte de toma. Tesis de Ingeniería Mecatrónica, Universidad Iberoamericana, 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Courier+Prime:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion-leaning project page, thesis defense companion
+   IDEA a film call sheet: typewritten slate, maroon stamps, cue sheet tables
+   PICTURE an actor silhouette with the 9 pods pulsing in sequence like a cue track
+   COLOUR off-white paper, black ink, maroon lead, mustard accent, B&W
+   TYPE Archivo Black display + Courier Prime text (her deck's typewriter voice)
+   LAYOUT laptop: title+facts left, body figure right; phone: title, figure, facts */
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f2,#141010);--ink:light-dark(#141111,#f1ece6);--muted:light-dark(#5b5552,#b9b0a9);--red:light-dark(#8b1e1e,#d0504a);--redfill:light-dark(#8b1e1e,#8b1e1e);--mus:light-dark(#c79a22,#e0b440);--line:light-dark(#d9d3cc,#3a3130);--panel:light-dark(#ffffff,#1d1717);--body:light-dark(#d7d1ca,#3a3232)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Courier Prime","Courier New",monospace;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black","Arial Black",sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(34px,5.2vw,62px);color:var(--red);text-transform:uppercase}
+h2{font-size:clamp(26px,3.4vw,40px);color:var(--red);text-transform:uppercase;margin-bottom:18px}
+h3{font-size:18px;text-transform:uppercase;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.band{padding-block:clamp(32px,4.5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-top:2px solid var(--red)}
+.wrap{max-width:1240px;margin:0 auto}
+.slate{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;border-bottom:2px solid var(--red);padding-bottom:8px;margin-bottom:28px;font-weight:700}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:center}
+.lead{font-size:18px;margin-top:18px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:0;border-top:2px solid var(--red);border-bottom:2px solid var(--red);margin-top:26px}
+.facts div{padding:12px 14px 12px 0}
+.facts b{display:block;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(26px,3vw,36px);color:var(--red);line-height:1.1}
+.facts span{font-size:14px;color:var(--muted)}
+.fig{position:relative;min-height:520px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.pod{fill:var(--redfill)}
+.ring{fill:none;stroke:var(--mus);stroke-width:3;opacity:0}
+.on .ring{animation:ping 1s ease-out}
+@keyframes ping{0%{opacity:.95;r:9}100%{opacity:0;r:26}}
+@media(prefers-reduced-motion:reduce){.on .ring{animation:none}}
+.cap{font-size:14px;color:var(--muted);text-align:center;margin-top:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.quote{font-family:"Archivo Black",sans-serif;font-size:clamp(20px,2.4vw,28px);line-height:1.25;color:var(--ink);border-left:6px solid var(--mus);padding-left:18px;max-width:none}
+.card{border:1px solid var(--line);background:var(--panel);padding:18px}
+.card h3{color:var(--red)}
+.big{font-family:"Archivo Black",sans-serif;font-size:clamp(40px,5vw,64px);color:var(--red);line-height:1}
+.src{font-size:13px;color:var(--muted)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
+.step{border:2px solid var(--red);margin-right:-2px;padding:16px;background:var(--panel);position:relative}
+.step b{display:block;font-family:"Archivo Black",sans-serif;font-weight:400;color:var(--red);text-transform:uppercase;font-size:17px;margin-bottom:6px}
+.step small{display:block;font-size:14px;color:var(--muted)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--panel)}
+th{background:var(--redfill);color:#fff;font-family:"Archivo Black",sans-serif;font-weight:400;text-transform:uppercase;font-size:14px;text-align:left;padding:10px 12px}
+td{border-bottom:1px solid var(--line);padding:9px 12px;vertical-align:top}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.gallery figure{margin:0;background:var(--panel);border:1px solid var(--line);padding:12px}
+.gallery img{display:block;width:100%;height:170px;object-fit:contain}
+.gallery figcaption{font-size:14px;color:var(--muted);margin-top:8px;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chips span{border:1px solid var(--red);color:var(--red);padding:3px 10px;font-size:14px;font-weight:700}
+.bars{display:grid;gap:18px;margin-top:8px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:center}
+.track{position:relative;height:34px;background:color-mix(in srgb,var(--line) 45%,transparent)}
+.fill{position:absolute;left:0;top:0;bottom:0;background:var(--redfill)}
+.fill.alt{background:var(--body)}
+.val{position:absolute;top:50%;transform:translateY(-50%);font-weight:700;white-space:nowrap;padding:0 6px;margin-left:4px;background:var(--bg)}
+.goal{position:absolute;top:-8px;bottom:-8px;border-left:2px dashed var(--mus)}
+.range{position:absolute;top:50%;height:2px;background:var(--ink);transform:translateY(-50%)}
+.tick{position:absolute;top:8px;bottom:8px;width:2px;background:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--muted);margin-top:12px}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+tr.grp td{background:color-mix(in srgb,var(--mus) 18%,var(--panel));font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.04em}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:22px;font-weight:700;font-size:14px}
+.chain span{border:2px solid var(--ink);padding:4px 10px;background:var(--panel)}
+.chain i{font-style:normal;color:var(--red)}
+.btn{display:inline-block;margin-top:22px;padding:12px 20px;background:var(--redfill);color:#fff;font-family:"Archivo Black",sans-serif;text-transform:uppercase;text-decoration:none;font-size:15px;letter-spacing:.02em}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.alt{background:transparent;color:var(--red);border:2px solid var(--red);padding:10px 18px;margin-left:10px}
+.btn.alt:hover{background:var(--red);color:#fff}
+@media(max-width:600px){.btn.alt{margin-left:0}}
+footer a{color:var(--red)}
+ul.plain{margin:0;padding-left:1.1em}
+ul.plain li{margin-bottom:8px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
+footer b{color:var(--red)}
+@media(max-width:860px){.hero,.two{grid-template-columns:minmax(0,1fr)}.fig{min-height:440px}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.step{margin-bottom:-2px}.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.flow{grid-template-columns:minmax(0,1fr)}.gallery{grid-template-columns:minmax(0,1fr)}.gallery img{height:200px}table{font-size:13px}th,td{padding:6px 6px}.row{grid-template-columns:minmax(0,1fr)}.fig{min-height:400px}}
+</style>
+</head>
+<body>
+
+<header class="band" style="border-top:0">
+<div class="wrap">
+<div class="slate"><span>PROYECTO DE TESIS · 2026</span><span>UNIVERSIDAD IBEROAMERICANA</span></div>
+<div class="hero">
+<div>
+<h1>Sistema de ensayo en VR con retroalimentación física y reporte de toma</h1>
+<p class="lead">El actor y el director ensayan juntos en un set virtual, cada uno desde su lugar. La toma que el director aprueba se convierte en vibraciones que guían al actor, y cada toma nueva recibe un reporte de qué tanto se apegó al ensayo.</p>
+<div class="facts">
+<div><b>9</b><span>pods hápticos en el cuerpo</span></div>
+<div><b>62.5 ms</b><span>latencia mediana con 9 pods</span></div>
+<div><b>8 vs 11</b><span>intentos con y sin pistas en el piloto</span></div>
+</div>
+<a class="btn" href="https://canva.link/0pvdpsgmbkixkpb" target="_blank" rel="noopener">Ver la presentación ↗</a>
+<a class="btn alt" href="https://github.com/HaiAvila/Tesis" target="_blank" rel="noopener">Código en GitHub ↗</a>
+</div>
+<div>
+<div class="fig" id="body" role="img" aria-label="Silueta de un actor con nueve pods hápticos: esternón, muñecas, bíceps, cuádriceps y espinillas"></div>
+<p class="cap" id="cue">Esternón · Muñecas · Bíceps · Cuádriceps · Espinillas</p>
+</div>
+</div>
+</div>
+</header>
+
+<section class="band">
+<div class="wrap two">
+<div>
+<h2>El problema</h2>
+<p>En rodajes con CGI, motion capture o pantalla verde, el actor pierde las referencias físicas de su entorno y tiene que imaginarlas mientras actúa. Hoy la única corrección es que el director se lo explique entre toma y toma.</p>
+<p>Sir Ian McKellen grabó escenas de <i>The Hobbit</i> solo frente a pantalla verde, y Doug Jones, en <i>Hellboy II</i>, tuvo que ubicar su marca con un costal en el piso porque no veía.</p>
+<p class="quote">¿Cómo desarrollar un sistema inmersivo para el ensayo remoto entre actor y director, con retroalimentación física, que reduzca las tomas repetidas?</p>
+</div>
+<div style="display:grid;gap:16px;align-content:start">
+<div class="card"><div class="big">5–20%</div><p style="margin:6px 0 4px">del costo final de una película de alto presupuesto puede irse en regrabaciones.</p><span class="src">Deloitte, 2020</span></div>
+<div class="card"><div class="big">+$40M</div><p style="margin:6px 0 4px"><i>World War Z</i> pasó de $150M a $190M USD al regrabar casi todo su tercer acto.</p><span class="src">The Hollywood Reporter, 2013</span></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Cómo funciona</h2>
+<div class="flow">
+<div class="step"><b>1 · Ensayo remoto</b>Actor y director en el mismo set virtual, conectados por Normcore.<small>El actor solo ve el set; el director ve el set y al actor como avatar.</small></div>
+<div class="step"><b>2 · Toma preferida</b>El director marca la toma que quiere repetir.<small>El sistema la guarda y de ella salen pasos, giros, la marca y sus tiempos.</small></div>
+<div class="step"><b>3 · Pistas hápticas</b>El sistema genera una línea de tiempo de vibraciones.<small>El director puede ajustarla en el editor de pistas.</small></div>
+<div class="step"><b>4 · Reporte de toma</b>Al dar Corte, la app del director compara la toma con la preferida.<small>Distancia a la marca, desfase, orientación y recorrido.</small></div>
+</div>
+<div class="chain" aria-label="Flujo de datos"><span>9 pods</span><i>─BLE→</i><span>Receptor XIAO</span><i>─USB→</i><span>Servidor (PC del actor)</span><i>─Normcore→</i><span>Quest del actor y del director</span></div>
+<p class="note">El servidor corre donde están los pods: calcula la pose del avatar, reproduce las pistas y guarda todas las tomas. La app del director nunca habla con los pods; sus órdenes (Calibrar, Acción, Corte) pasan por Normcore al servidor.</p>
+<div class="scroll" style="margin-top:26px">
+<table>
+<thead><tr><th>Rol</th><th>Hoy</th><th>Con el sistema</th><th>Usa</th></tr></thead>
+<tbody>
+<tr><td><b>Previz</b></td><td>Construye el set en un motor de juego; actor y director lo ven por separado, en video</td><td>Usa ese mismo set en Unity, sube el shot list y hace todas las builds; el día de rodaje opera el servidor</td><td>Unity · su PC</td></tr>
+<tr><td><b>Actor</b></td><td>Marcas de cinta, memoria e imaginación</td><td>Ensaya dentro del set; las vibraciones le marcan acción, pasos, giros, marca y corte. Puede ensayar solo con las pistas de la preferida</td><td>Quest 3 · 9 pods · PC con el servidor</td></tr>
+<tr><td><b>Director</b></td><td>Explica entre tomas; no ve al actor dentro de la escena digital</td><td>Ve al actor como avatar en el set, graba las tomas, marca la preferida, edita las pistas y revisa el reporte</td><td>Quest 3 o app de escritorio</td></tr>
+</tbody></table>
+</div>
+<div class="two" style="margin-top:26px">
+<div><h3>Escenarios</h3><ul class="plain"><li><b>Ensayo remoto:</b> actor con pods y servidor en un lugar, director en otro.</li><li><b>Ensayar solo:</b> el actor practica la toma preferida con pistas, sin director.</li><li><b>Inspeccionar escenas:</b> el director repite tomas, marca la preferida y edita pistas; no necesita pods.</li><li><b>Día de rodaje:</b> el actor lleva solo los pods; la PC de previz da Acción y Corte y reproduce la línea de tiempo de la preferida.</li></ul></div>
+<div><h3>Calibración</h3><p>El avatar se calibra con tres poses: T, brazos abajo con una ligera sentadilla, y brazos al frente con las palmas juntas. Los pods marcan la cuenta regresiva con CLIC, confirman cada pose con DOBLE y al final cada uno vibra HECHO o FALLA. Las medidas del cuerpo se capturan a mano.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap two">
+<div>
+<h2>El pod</h2>
+<p>Cada pod lee la orientación de su extremidad y vibra cuando recibe una pista. Los nueve se conectan por Bluetooth a un décimo XIAO que funciona como receptor, conectado por USB a la PC del servidor. Se probaron los 9 conectados al mismo tiempo sin desconexiones.</p>
+<div class="scroll"><table>
+<tbody>
+<tr><td><b>IMU</b></td><td>BNO085 (9 DOF), orientación de la extremidad</td></tr>
+<tr><td><b>Microcontrolador</b></td><td>Seeed XIAO nRF52840, Bluetooth de bajo consumo</td></tr>
+<tr><td><b>Driver háptico</b></td><td>DRV2605L, se autocalibra al motor al encender</td></tr>
+<tr><td><b>Actuador</b></td><td>LRA Vybronics VG0832013D, 8 mm, 235 Hz</td></tr>
+<tr><td><b>Energía</b></td><td>LiPo 3.7 V, 140 mAh, con switch; reporta su batería al servidor</td></tr>
+<tr><td><b>PCB</b></td><td>Flexible de 2 capas, 40 × 25.5 mm, todo SMD</td></tr>
+<tr><td><b>Carcasa</b></td><td>TPU, tapa del LRA en PLA rígido · 53.43 × 29.3 × 12.5 mm</td></tr>
+<tr><td><b>Fijación</b></td><td>WalkerTape directo a la piel, sin correas</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h2 style="visibility:hidden" aria-hidden="true">.</h2>
+<p>El LRA va en un compartimento lateral, en el extremo opuesto al BNO085. Se midió el campo magnético con el motor encendido y apagado: sin interferencia, así que no hace falta blindaje. La tapa rígida transmite mejor la vibración a la piel que el TPU.</p>
+<div class="gallery" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<figure><img src="img/pod.png" alt="Modelo 3D del pod cerrado"><figcaption>Pod cerrado</figcaption></figure>
+<figure><img src="img/cuerpo.png" alt="Modelo 3D del cuerpo del pod abierto"><figcaption>Cuerpo</figcaption></figure>
+<figure><img src="img/pcb_sup.png" alt="Capa superior de la PCB flexible"><figcaption>PCB · capa superior</figcaption></figure>
+<figure><img src="img/pcb_inf.png" alt="Capa inferior de la PCB flexible"><figcaption>PCB · capa inferior</figcaption></figure>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Vocabulario háptico</h2>
+<p>Cada pista es un patrón que reproduce el propio pod: una orden por Bluetooth toca el patrón completo, así el ritmo no se pierde.</p>
+<div class="scroll"><table>
+<thead><tr><th>Pista</th><th>Pod</th><th>Patrón</th><th>Cuándo</th></tr></thead>
+<tbody id="cues"></tbody></table></div>
+<div class="chips"><span>CLIC</span><span>DOBLE</span><span>TRIPLE</span><span>LARGO</span><span>PULSO</span><span>PASO</span><span>SUBIDA</span></div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap two">
+<div>
+<h2>Latencia</h2>
+<p>Tiempo desde que Unity manda la pista hasta que el micrófono de la PC oye vibrar el motor. Incluye el retraso del propio micrófono, así que exagera un poco. La meta es quedar debajo de 100 ms, donde el retraso empieza a afectar el desempeño.</p>
+<div class="bars" id="lat"></div>
+<div class="legend"><span>■ mediana</span><span>┃ 90 % de las pistas llega antes</span><span style="color:var(--mus)">┆ meta 100 ms</span></div>
+<p class="note">1 pod: 30 pistas, ninguna sobre 100 ms. 9 pods: 60 pistas, 9 sobre 100 ms. Compartir la radio entre 9 pods suma unos 10 ms a la mediana. Fuente de la meta: Weddle et al., Immersion, 2013.</p>
+</div>
+<div>
+<h2>Piloto</h2>
+<p>Ensayo remoto en dos salones con una voluntaria sin experiencia con el sistema: primero sin pistas, solo con indicaciones verbales, y después con pistas hápticas.</p>
+<div class="bars" id="pil"></div>
+<p class="note">Con pistas hizo el shot más difícil: 2.3 m y sin objetivo visible, contra 1.1 m. Toma correcta: llega a la marca a 30 cm o menos y 2 s o menos de la preferida. Piloto descriptivo con una participante.</p>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap two">
+<div>
+<h2>Conclusiones</h2>
+<ul class="plain">
+<li>El sistema funciona de punta a punta: ensayo remoto, pistas generadas desde la toma preferida y reporte al dar Corte.</li>
+<li>En el piloto se cumplió la hipótesis: con pistas hubo menos tomas repetidas y menos tiempo. Falta confirmarlo con más personas y en un set real.</li>
+<li>La voluntaria llegó a la marca guiada por vibración; el esternón fue la pista más clara y el ritmo de los pasos, la más difícil.</li>
+<li>El ensayo remoto duró 2.5 horas sin cortes de conexión, con la voz a menos de 1 s de retraso.</li>
+</ul>
+</div>
+<div>
+<h2>Trabajo futuro</h2>
+<ul class="plain">
+<li>Obtener la posición del actor en rodaje, sin visor, para tener pistas en vivo y reporte en el set.</li>
+<li>Adaptar el ritmo de los pasos a la zancada de cada actor.</li>
+<li>Mejor alcance del receptor y más batería en los pods.</li>
+<li>Pruebas con más participantes, varios actores y shots equivalentes.</li>
+<li>Llevarlo a volúmenes LED y motion capture.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">
+<div><b>Ávila Ramírez Haili Ailin</b><br>Ingeniería Mecatrónica y Sistemas Ciberfísicos</div>
+<div><b>Asesores</b><br>Girón Nieto Huber · Arango Ramírez Joel</div>
+<div><b>Universidad Iberoamericana</b><br>2026</div>
+<div><b>Presentación</b><br><a href="https://canva.link/0pvdpsgmbkixkpb" target="_blank" rel="noopener">Ver en Canva ↗</a></div>
+<div><b>Repositorio</b><br><a href="https://github.com/HaiAvila/Tesis" target="_blank" rel="noopener">HaiAvila/Tesis ↗</a></div>
+</div>
+</footer>
+
+<script>
+{
+const cues=[
+["Salen de la toma preferida · ensayo y rodaje"],
+["Acción","Los 9","TRIPLE","Al empezar la toma"],
+["Corte","Los 9","LARGO suave","Al terminar"],
+["Pasos","Espinilla de esa pierna","PASO","En cada paso que dio el actor en la preferida"],
+["Giro","Muñeca del lado del giro","CLIC","0.3 s antes de que el cuerpo empiece a girar"],
+["Marca","Esternón","DOBLE","Al llegar a donde se detuvo la preferida"],
+["Aviso","Esternón","SUBIDA","1.5 s antes de la marca, en los shots que lo piden"],
+["Latido","Esternón","DOBLE a ritmo de corazón","Ritmo emocional, en un shot de la escena 1"],
+["Mano: proximidad, contacto, sostener","Muñeca de esa mano","CLIC, LARGO y DOBLE","Acercar la mano a un objeto, tocarlo, mantener la postura"],
+["En vivo · solo en ensayo, usan la posición del visor"],
+["Proximidad a la marca","Esternón","PULSO de 0.8 s entre toques (2.5 m) a 0.1 s (en la marca)","Mientras camina hacia su siguiente marca"],
+["Corrección de orientación","Muñeca hacia donde girar","CLIC cada 1.5 s","Si lleva 1.5 s mirando más de 35° fuera de la preferida"],
+["Acción del set · a la vez para todos"],
+["Gigante: temblor","Espinillas","PULSO","Escena 1: el suelo tiembla"],
+["Gigante: aviso","Esternón","SUBIDA","Escena 1: algo grande se acerca"],
+["Gigante: pisadas","Cuádriceps","LARGO","Escena 1: cada pisada"],
+["Robot","Bíceps der. y luego izq.","LARGO","Escena 3: por qué lado pasa"]];
+document.getElementById('cues').innerHTML=cues.map(c=>c.length==1?'<tr class="grp"><td colspan="4">'+c[0]+'</td></tr>':'<tr>'+c.map((v,i)=>i?'<td>'+v+'</td>':'<td><b>'+v+'</b></td>').join('')+'</tr>').join('');
+
+const max=140,pct=v=>(v/max*100)+'%';
+const lat=[["1 pod",52.5,73,85],["9 pods",62.5,110,131]];
+document.getElementById('lat').innerHTML=lat.map(([n,m,p90,mx])=>'<div class="row"><b>'+n+'</b><div class="track"><div class="fill" style="width:'+pct(m)+'"></div><div class="range" style="left:'+pct(m)+';width:calc('+pct(p90)+' - '+pct(m)+')"></div><div class="tick" style="left:'+pct(p90)+'"></div><div class="goal" style="left:'+pct(100)+'"></div><span class="val" style="left:min('+pct(p90)+',calc(100% - 8em))">'+m+' ms · '+p90+'</span></div></div>').join('');
+
+const pil=[["Intentos",11,8,12,""],["Minutos",21,6,24,"≈"]];
+document.getElementById('pil').innerHTML=pil.map(([n,a,b,mx,ap])=>'<div class="row"><b>'+n+'</b><div style="display:grid;gap:6px"><div class="track"><div class="fill alt" style="width:'+(a/mx*100)+'%"></div><span class="val" style="left:min('+(a/mx*100)+'%,calc(100% - 9.5em))">'+ap+a+' sin pistas</span></div><div class="track"><div class="fill" style="width:'+(b/mx*100)+'%"></div><span class="val" style="left:min('+(b/mx*100)+'%,calc(100% - 9.5em))">'+ap+b+' con pistas</span></div></div></div>').join('');
+
+const host=document.getElementById('body'),cap=document.getElementById('cue');
+const pods=[["Esternón",.5,.27],["Muñeca izq.",.16,.53],["Muñeca der.",.84,.53],["Bíceps izq.",.29,.31],["Bíceps der.",.71,.31],["Cuádriceps izq.",.41,.6],["Cuádriceps der.",.59,.6],["Espinilla izq.",.41,.83],["Espinilla der.",.59,.83]];
+const draw=()=>{const W=host.clientWidth,H=host.clientHeight,s=Math.min(W/1,H/1.45),ox=(W-s)/2,oy=(H-s*1.4)/2,X=f=>ox+f*s,Y=f=>oy+f*s*1.4;
+const limb=(x1,y1,x2,y2,w)=>'<line x1="'+X(x1)+'" y1="'+Y(y1)+'" x2="'+X(x2)+'" y2="'+Y(y2)+'" stroke="var(--body)" stroke-width="'+(w*s)+'" stroke-linecap="round"/>';
+host.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true">'
++'<line x1="'+X(.06)+'" y1="'+Y(.975)+'" x2="'+X(.94)+'" y2="'+Y(.975)+'" stroke="var(--red)" stroke-width="3"/>'
++'<path d="M'+X(.42)+' '+Y(.968)+' h'+(.16*s)+'" stroke="var(--mus)" stroke-width="6"/>'
++limb(.43,.5,.41,.95,.075)+limb(.57,.5,.59,.95,.075)
++limb(.36,.22,.25,.38,.065)+limb(.25,.38,.16,.54,.055)+limb(.64,.22,.75,.38,.065)+limb(.75,.38,.84,.54,.055)
++'<rect x="'+X(.355)+'" y="'+Y(.19)+'" width="'+(.29*s)+'" height="'+(.34*s*1.4)+'" rx="'+(.07*s)+'" fill="var(--body)"/>'
++'<rect x="'+X(.465)+'" y="'+Y(.14)+'" width="'+(.07*s)+'" height="'+(.06*s*1.4)+'" fill="var(--body)"/>'
++'<ellipse cx="'+X(.5)+'" cy="'+Y(.1)+'" rx="'+(.085*s)+'" ry="'+(.075*s*1.4)+'" fill="var(--body)"/>'
++pods.map((p,i)=>'<g id="p'+i+'"><circle class="ring" cx="'+X(p[1])+'" cy="'+Y(p[2])+'" r="9"/><rect class="pod" x="'+(X(p[1])-.035*s)+'" y="'+(Y(p[2])-.022*s)+'" width="'+(.07*s)+'" height="'+(.044*s)+'" rx="3"/></g>').join('')
++'</svg>';};
+const ro=new ResizeObserver(draw);ro.observe(host);draw();
+const seq=[0,1,2,0,7,8,7,8,0];let k=0;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){setInterval(()=>{const i=seq[k%seq.length];k++;const g=document.getElementById('p'+i);if(!g)return;g.classList.remove('on');void g.getBBox();g.classList.add('on');cap.textContent=pods[i][0];},900);}
+}
+</script>
+
+</body>
+</html>
